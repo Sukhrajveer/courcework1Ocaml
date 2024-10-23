@@ -1,22 +1,27 @@
 (** Question 1 **)
-let rec concat xs ys =
+let rec append xs ys =
 match xs with 
 |[] -> ys 
-|x::xs -> x :: concat xs ys;;
+|x::xs -> x :: append xs ys;;
 
 (* a *)
 (* shiftL : int -> 'a list -> 'a list *)
 let rec shiftL n zs =
     match zs with 
-    |[] -> failwith "Empty List"
+    |[] -> []
     |z::zs ->
     if n = 0 then z :: zs 
-    else shiftL (n - 1) (concat zs [z] );;
+    else shiftL (n - 1) (append zs [z] );;
 
 (* shiftR : int -> 'a list -> 'a list *)
-utop  # let shiftR n xs =
+let rec length xs =
+    match xs with
+    | [] -> 0
+    | _ :: xs -> 1 + length xs;;
+
+    Let shiftR n xs =
     let len = length xs in
-    if len = 0 then  failwith "Empty List"  (* Handle empty list case *)
+    if len = 0 then  xslet 
     else shiftL (len - (n mod len)) xs;;
   
 
@@ -29,7 +34,6 @@ let rec isShiftedL xs ys =
       else if shiftL n xs = ys then (true, n)
       else aux xs ys (n + 1)
     in
-    if length xs = 0 || length ys = 0 then failwith "Empty list"
-    else aux xs ys 0;;
+    aux xs ys 0;;
   
 
